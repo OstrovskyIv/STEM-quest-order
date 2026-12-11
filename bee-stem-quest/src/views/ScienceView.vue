@@ -1,8 +1,6 @@
 <template>
   <div class="min-h-screen w-full p-4 grid place-items-center bg-gray-50">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-5">
-      
-      <!-- Шапка карточки -->
       <div class="grid gap-2 border-b-2 border-dashed border-gray-300 pb-4">
         <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №1 · УЛИКА №1</div>
         <h1 class="text-xl font-black text-gray-900 leading-tight">ЛАБОРАТОРИЯ ПЫЛЬЦЫ</h1>
@@ -11,31 +9,24 @@
         </div>
       </div>
 
-      <!-- ШАГ 0: Интро -->
       <div v-if="step === 0" class="grid gap-4 text-center py-4">
         <div class="text-6xl">🔬</div>
-        <p class="text-gray-700 text-sm leading-relaxed px-2">
-          Детектив, мы обнаружили образцы пыльцы. Выясни, какие растения опыляются насекомыми, а какие ветром.
-        </p>
+        <p class="text-gray-700 text-sm leading-relaxed px-2">Детектив, мы обнаружили образцы пыльцы. Выясни, какие растения опыляются насекомыми, а какие ветром.</p>
         <div class="grid pt-2">
-          <button @click="step = 1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">
-            НАЧАТЬ РАССЛЕДОВАНИЕ
-          </button>
+          <button @click="step = 1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">НАЧАТЬ РАССЛЕДОВАНИЕ</button>
         </div>
       </div>
 
-      <!-- ШАГ 1: Задание 1 (Растения) -->
       <div v-else-if="step === 1" class="grid gap-4">
         <div class="grid gap-1 text-center">
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 1 ИЗ 3</div>
           <h2 class="text-lg font-black text-gray-900">Определи тип опыления</h2>
         </div>
-
-        <div v-if="q1Index < plants.length" class="grid gap-4">
+        <div v-if="currentPlant" class="grid gap-4">
           <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4 grid gap-2 place-items-center">
-            <div class="text-5xl">{{ plants[q1Index].emoji }}</div>
-            <div class="font-black text-lg">{{ plants[q1Index].name }}</div>
-            <div class="text-xs text-gray-600 italic text-center">{{ plants[q1Index].hint }}</div>
+            <div class="text-5xl">{{ currentPlant.emoji }}</div>
+            <div class="font-black text-lg">{{ currentPlant.name }}</div>
+            <div class="text-xs text-gray-600 italic text-center">{{ currentPlant.hint }}</div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <button @click="handleQ1('insect')" class="bg-white hover:bg-yellow-50 text-black font-bold py-4 rounded-xl border-2 border-black transition active:scale-95">🐝 Насекомые</button>
@@ -43,21 +34,19 @@
           </div>
           <div v-if="q1Msg" class="text-center text-sm font-bold px-2" :class="q1Ok ? 'text-green-600' : 'text-red-600'">{{ q1Msg }}</div>
         </div>
-        
         <div v-else class="grid gap-3 text-center py-4">
           <div class="text-4xl">✅</div>
           <div class="font-bold text-green-700">Все образцы классифицированы!</div>
           <button @click="step = 2" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">К СЛЕДУЮЩЕМУ ЗАДАНИЮ</button>
         </div>
       </div>
-      <!-- ШАГ 2: Задание 2 (Пыльца) -->
+
       <div v-else-if="step === 2" class="grid gap-4">
         <div class="grid gap-1 text-center">
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 2 ИЗ 3</div>
           <h2 class="text-lg font-black text-gray-900">Эксперимент с пыльцой</h2>
         </div>
         <p class="text-sm text-gray-600 text-center px-2">Выбери образец, который лучше удержится на волосатой лапке пчелы.</p>
-        
         <div class="grid gap-3">
           <button v-for="(s, i) in samples" :key="i" @click="handleQ2(i)" :disabled="q2Done"
             class="text-left p-4 rounded-xl border-2 transition active:scale-95"
@@ -66,30 +55,26 @@
             <div class="text-xs text-gray-600 pt-1">{{ s.desc }}</div>
           </button>
         </div>
-        
         <div v-if="q2Done" class="grid gap-3 text-center pt-2">
           <div class="text-sm font-bold text-green-700 px-2">✅ Верно! Липкая пыльца с шипами цепляется за волоски.</div>
           <button @click="step = 3" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">К СЛЕДУЮЩЕМУ ЗАДАНИЮ</button>
         </div>
       </div>
 
-      <!-- ШАГ 3: Задание 3 (Цветок) -->
       <div v-else-if="step === 3" class="grid gap-4">
         <div class="grid gap-1 text-center">
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 3 ИЗ 3</div>
           <h2 class="text-lg font-black text-gray-900">Улика «Цветок»</h2>
         </div>
         <p class="text-sm text-gray-600 text-center px-2">Соедини часть цветка с её функцией.</p>
-
-        <div v-if="q3Index < parts.length" class="grid gap-4">
-          <div class="bg-gray-900 text-yellow-300 font-black text-center py-4 rounded-xl text-lg">{{ parts[q3Index].name }}</div>
+        <div v-if="currentPart" class="grid gap-4">
+          <div class="bg-gray-900 text-yellow-300 font-black text-center py-4 rounded-xl text-lg">{{ currentPart.name }}</div>
           <div class="grid gap-2">
             <button v-for="(f, i) in shuffledFunctions" :key="i" @click="handleQ3(f)"
               class="text-left p-3 rounded-xl border-2 border-gray-300 hover:border-yellow-400 bg-white transition text-sm active:scale-95">{{ f }}</button>
           </div>
           <div v-if="q3Msg" class="text-center text-sm font-bold px-2" :class="q3Ok ? 'text-green-600' : 'text-red-600'">{{ q3Msg }}</div>
         </div>
-        
         <div v-else class="grid gap-3 text-center py-4">
           <div class="text-4xl">✅</div>
           <div class="font-bold text-green-700">Все части цветка определены!</div>
@@ -97,7 +82,6 @@
         </div>
       </div>
 
-      <!-- ШАГ 4: Финал со счётчиком ошибок -->
       <div v-else-if="step === 4" class="grid gap-4 text-center py-4">
         <div class="text-5xl">📁</div>
         <div class="inline-block border-4 border-green-600 text-green-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">ДОКАЗАТЕЛЬСТВО ПРИНЯТО</div>
@@ -106,21 +90,16 @@
         <div class="text-7xl font-black text-yellow-500 drop-shadow-md py-2">П</div>
         <div class="bg-gray-100 rounded-xl p-3 border-2 border-gray-300">
           <div class="text-xs font-bold text-gray-600">СТАТИСТИКА РАССЛЕДОВАНИЯ</div>
-          <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">
-            Ошибок: {{ errorCount }}
-          </div>
-          <div class="text-xs text-gray-500 mt-1">
-            {{ errorCount === 0 ? 'Идеальное расследование! 🏆' : errorCount <= 3 ? 'Хороший результат! 👍' : 'Нужно больше практики 📚' }}
-          </div>
+          <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">Ошибок: {{ errorCount }}</div>
+          <div class="text-xs text-gray-500 mt-1">{{ errorCount === 0 ? 'Идеальное расследование! 🏆' : errorCount <= 3 ? 'Хороший результат! 👍' : 'Нужно больше практики 📚' }}</div>
         </div>
       </div>
-
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useProgressStore } from '@/stores/progress'
 const store = useProgressStore()
 
@@ -136,10 +115,13 @@ const plants = [
   { emoji: '🌽', name: 'Кукуруза', hint: 'Пыльца сыплется с метёлок', type: 'wind' },
 ]
 const q1Index = ref(0)
+const currentPlant = computed(() => plants[q1Index.value])
 const q1Ok = ref(false)
 const q1Msg = ref('')
 function handleQ1(choice: string) {
-  const correct = plants[q1Index.value].type === choice
+  const plant = plants[q1Index.value]
+  if (!plant) return
+  const correct = plant.type === choice
   q1Ok.value = correct
   if (!correct) {
     errorCount.value++
@@ -157,10 +139,12 @@ const samples = [
 ]
 const q2Choice = ref<number | null>(null)
 const q2Done = ref(false)
-function handleQ2(i: number) { 
+function handleQ2(i: number) {
+  const sample = samples[i]
+  if (!sample) return
   q2Choice.value = i
-  if (!samples[i].correct) errorCount.value++
-  if (samples[i].correct) q2Done.value = true 
+  if (!sample.correct) errorCount.value++
+  if (sample.correct) q2Done.value = true
 }
 
 const parts = [
@@ -171,10 +155,13 @@ const parts = [
 ]
 const shuffledFunctions = ref([...parts.map(p => p.func)].sort(() => Math.random() - 0.5))
 const q3Index = ref(0)
+const currentPart = computed(() => parts[q3Index.value])
 const q3Ok = ref(false)
 const q3Msg = ref('')
 function handleQ3(func: string) {
-  const correct = parts[q3Index.value].func === func
+  const part = parts[q3Index.value]
+  if (!part) return
+  const correct = part.func === func
   q3Ok.value = correct
   if (!correct) {
     errorCount.value++
