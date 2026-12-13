@@ -2,7 +2,7 @@
   <div class="flex-1 w-full p-4 grid place-items-center bg-[#ffdc8d]">
     <div class="w-full max-w-md relative z-10 bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-5">
       <div class="grid gap-2 border-b-2 border-dashed border-gray-300 pb-4">
-        <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №1 · УЛИКА №1</div>
+        <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №26 · УЛИКА №1</div>
         <h1 class="text-xl font-black text-gray-900 leading-tight">ЛАБОРАТОРИЯ ПЫЛЬЦЫ</h1>
         <div class="flex gap-1 pt-1">
           <div v-for="n in 3" :key="n" class="flex-1 h-1.5 rounded-full" :class="step >= n ? 'bg-green-500' : 'bg-gray-200'"></div>

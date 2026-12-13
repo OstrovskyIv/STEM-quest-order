@@ -2,7 +2,7 @@
   <header class="bg-yellow-400 border-b-4 border-black p-4 shadow-md sticky top-0 z-50">
     <div class="container mx-auto flex justify-between items-center max-w-3xl">
       <div class="text-lg md:text-xl font-black text-black tracking-tight">
-        🐝 ДЕЛО №1
+        🐝 ДЕЛО №26
       </div>
       <div class="flex gap-1.5">
         <span v-for="(letter, station) in store.collectedLetters" :key="station" 
