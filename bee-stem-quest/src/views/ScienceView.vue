@@ -10,8 +10,8 @@
       </div>
 
       <div v-if="step === 0" class="grid gap-4 text-center py-4">
-        <div class="text-6xl">🔬</div>
-        <p class="text-gray-700 text-sm leading-relaxed px-2">Детектив, мы обнаружили образцы пыльцы. Выясни, какие растения опыляются насекомыми, а какие ветром.</p>
+        <img :src="imgUrl('microscope.webp')" class="w-48 h-48 object-cover rounded-xl mx-auto border-2 border-gray-300" alt="Микроскоп" />
+        <p class="text-gray-700 text-base leading-relaxed px-2">Детектив, мы обнаружили образцы пыльцы. Выясни, какие растения опыляются насекомыми, а какие ветром.</p>
         <div class="grid pt-2">
           <button @click="step = 1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">НАЧАТЬ РАССЛЕДОВАНИЕ</button>
         </div>
@@ -23,10 +23,10 @@
           <h2 class="text-lg font-black text-gray-900">Определи тип опыления</h2>
         </div>
         <div v-if="currentPlant" class="grid gap-4">
-          <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4 grid gap-2 place-items-center">
-            <div class="text-5xl">{{ currentPlant.emoji }}</div>
-            <div class="font-black text-lg">{{ currentPlant.name }}</div>
-            <div class="text-xs text-gray-600 italic text-center">{{ currentPlant.hint }}</div>
+          <div class="bg-white border-2 border-yellow-400 rounded-xl p-4 grid gap-2 place-items-center">
+            <img :src="imgUrl(currentPlant.img)" class="w-48 h-48 object-cover rounded-xl" :alt="currentPlant.name" />
+            <div class="font-black text-2xl">{{ currentPlant.name }}</div>
+            <div class="text-sm text-gray-600 italic text-center">{{ currentPlant.hint }}</div>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <button @click="handleQ1('insect')" class="bg-white hover:bg-yellow-50 text-black font-bold py-4 rounded-xl border-2 border-black transition active:scale-95">🐝 Насекомые</button>
@@ -40,7 +40,6 @@
           <button @click="step = 2" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">К СЛЕДУЮЩЕМУ ЗАДАНИЮ</button>
         </div>
       </div>
-
       <div v-else-if="step === 2" class="grid gap-4">
         <div class="grid gap-1 text-center">
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 2 ИЗ 3</div>
@@ -103,16 +102,19 @@ import { ref, computed, watch } from 'vue'
 import { useProgressStore } from '@/stores/progress'
 const store = useProgressStore()
 
+const baseUrl = import.meta.env.BASE_URL
+function imgUrl(name: string) { return `${baseUrl}images/test1/${name}` }
+
 const step = ref(0)
 const errorCount = ref(0)
 
 const plants = [
-  { emoji: '🌻', name: 'Подсолнух', hint: 'Крупные яркие лепестки, много нектара', type: 'insect' },
-  { emoji: '🌾', name: 'Пшеница', hint: 'Мелкие невзрачные колоски', type: 'wind' },
-  { emoji: '🍎', name: 'Яблоня', hint: 'Белые ароматные цветы', type: 'insect' },
-  { emoji: '🌳', name: 'Берёза', hint: 'Свисающие серёжки', type: 'wind' },
-  { emoji: '🌷', name: 'Клевер', hint: 'Розовые головки, сладкий сок', type: 'insect' },
-  { emoji: '🌽', name: 'Кукуруза', hint: 'Пыльца сыплется с метёлок', type: 'wind' },
+  { img: 'sunflower.webp', name: 'Подсолнух', hint: 'Крупные яркие лепестки, много нектара', type: 'insect' },
+  { img: 'wheat.webp', name: 'Пшеница', hint: 'Мелкие невзрачные колоски', type: 'wind' },
+  { img: 'apple.webp', name: 'Яблоня', hint: 'Белые ароматные цветы', type: 'insect' },
+  { img: 'birch.webp', name: 'Берёза', hint: 'Свисающие серёжки', type: 'wind' },
+  { img: 'clover.webp', name: 'Клевер', hint: 'Розовые головки, сладкий сок', type: 'insect' },
+  { img: 'corn.webp', name: 'Кукуруза', hint: 'Пыльца сыплется с метёлок', type: 'wind' },
 ]
 const q1Index = ref(0)
 const currentPlant = computed(() => plants[q1Index.value])
