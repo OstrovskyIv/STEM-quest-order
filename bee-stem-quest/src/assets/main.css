@@ -2,6 +2,60 @@
 
 @layer base {
   body {
-    @apply bg-white text-gray-900 font-sans antialiased;
+    @apply text-gray-900 font-sans antialiased;
+    background-color: #ffebbf;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(253, 224, 71, 0.25) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(252, 211, 77, 0.2) 0%, transparent 50%);
   }
+}
+
+@keyframes fly-diagonal {
+  0% { transform: translate(-100px, 110vh) rotate(0deg); }
+  100% { transform: translate(110vw, -100px) rotate(360deg); }
+}
+@keyframes fly-diagonal-reverse {
+  0% { transform: translate(110vw, 110vh) rotate(0deg); }
+  100% { transform: translate(-100px, -100px) rotate(-360deg); }
+}
+@keyframes fly-horizontal {
+  0% { transform: translate(-100px, var(--y-pos)) rotate(0deg); }
+  100% { transform: translate(110vw, var(--y-pos)) rotate(360deg); }
+}
+@keyframes fly-sine {
+  0% { transform: translate(-100px, 50vh) rotate(0deg); }
+  25% { transform: translate(25vw, 30vh) rotate(90deg); }
+  50% { transform: translate(50vw, 70vh) rotate(180deg); }
+  75% { transform: translate(75vw, 30vh) rotate(270deg); }
+  100% { transform: translate(110vw, 50vh) rotate(360deg); }
+}
+@keyframes fly-vertical {
+  0% { transform: translate(var(--x-pos), 110vh) rotate(0deg); }
+  100% { transform: translate(var(--x-pos), -100px) rotate(360deg); }
+}
+@keyframes fly-circle {
+  0% { transform: translate(50vw, 50vh) rotate(0deg) translateX(0); }
+  25% { transform: translate(50vw, 50vh) rotate(90deg) translateX(25vw); }
+  50% { transform: translate(50vw, 50vh) rotate(180deg) translateX(0); }
+  75% { transform: translate(50vw, 50vh) rotate(270deg) translateX(-25vw); }
+  100% { transform: translate(50vw, 50vh) rotate(360deg) translateX(0); }
+}
+
+.bee-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.bee {
+  position: absolute;
+  opacity: 0.55;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
 }

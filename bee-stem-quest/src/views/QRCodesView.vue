@@ -1,6 +1,6 @@
 <template>
   <div class="min-h-screen w-full p-4 grid place-items-center bg-gray-100">
-    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-6">
+    <div class="w-full max-w-2xl relative z-10 bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-6">
       <div class="grid gap-2 border-b-2 border-dashed border-gray-300 pb-4 text-center">
         <h1 class="text-2xl font-black text-gray-900">QR-КОДЫ</h1>
       </div>

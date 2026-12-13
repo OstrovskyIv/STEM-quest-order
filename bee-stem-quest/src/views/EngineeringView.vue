@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen w-full p-4 grid place-items-center bg-gray-50">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-5">
+  <div class="flex-1 w-full p-4 grid place-items-center bg-[#ffdc8d]">
+    <div class="w-full max-w-md relative z-10 bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-5">
       <div class="grid gap-2 border-b-2 border-dashed border-gray-300 pb-4">
         <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №1 · УЛИКА №3</div>
         <h1 class="text-xl font-black text-gray-900 leading-tight">ИНЖЕНЕРНАЯ МАСТЕРСКАЯ</h1>

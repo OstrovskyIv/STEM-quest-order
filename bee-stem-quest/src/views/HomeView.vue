@@ -1,6 +1,6 @@
 <template>
-  <div class="min-h-screen w-full p-4 grid place-items-center bg-gray-50">
-    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-6">
+  <div class="flex-1 w-full p-4 grid place-items-center bg-[#ffdc8d]">
+    <div class="w-full max-w-2xl relative z-10 bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-6">
       <div class="grid gap-2 text-center">
         <h1 class="text-2xl md:text-3xl font-black text-gray-900">ДЕЛО №1: ПЧЕЛА ПРОТИВ ЧЕЛОВЕЧЕСТВА</h1>
         <p class="text-sm text-gray-600">Пять научных расследований. Один важный вердикт.</p>
