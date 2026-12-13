@@ -55,19 +55,31 @@
           <button @click="step = 3" class="bg-green-500 hover:bg-green-600 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">ИЗУЧЕНО ✓</button>
         </div>
       </div>
+
       <div v-else-if="step === 3" class="grid gap-4">
         <div class="grid gap-1 text-center">
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 3 ИЗ 4</div>
           <h2 class="text-lg font-black text-gray-900">Эксперимент с пыльцой</h2>
         </div>
-        <p class="text-sm text-gray-600 text-center px-2">Выбери образец, который лучше удержится на волосатой лапке пчелы.</p>
-        <div class="grid gap-3">
-          <button v-for="(s, i) in samples" :key="i" @click="handleQ2(i)" :disabled="q2Done"
-            class="text-left p-4 rounded-xl border-2 transition active:scale-95"
-            :class="q2Choice === i ? (s.correct ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50') : 'border-gray-300 bg-white'">
-            <div class="font-black text-gray-900">{{ s.title }}</div>
-            <div class="text-sm text-gray-600 pt-1">{{ s.desc }}</div>
-          </button>
+        <p class="text-sm text-gray-600 text-center px-2">Листай образцы свайпом. Какой лучше удержится на волосатой лапке пчелы?</p>
+        <div class="bg-white border-2 border-yellow-400 rounded-xl overflow-hidden">
+          <div class="flex transition-transform duration-300 ease-out" :style="{ transform: 'translateX(-' + sampleIndex * 100 + '%)' }" @touchstart="onTouchStart" @touchend="onTouchEnd">
+            <div v-for="(s, i) in samples" :key="i" class="w-full flex-shrink-0 grid place-items-center p-4 gap-2">
+              <img :src="imgUrl(s.img)" class="w-48 h-48 object-cover rounded-xl" :alt="s.title" />
+              <div class="font-black text-xl">{{ s.title }}</div>
+              <div class="text-sm text-gray-600 text-center">{{ s.desc }}</div>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between px-2">
+          <button @click="prevSample" class="w-10 h-10 bg-gray-200 hover:bg-yellow-300 text-black font-black rounded-full border-2 border-black transition active:scale-90">←</button>
+          <div class="flex gap-2">
+            <button v-for="(s, i) in samples" :key="i" @click="sampleIndex = i" class="w-3.5 h-3.5 rounded-full border-2 border-black transition" :class="i === sampleIndex ? 'bg-yellow-400 scale-125' : 'bg-gray-300'"></button>
+          </div>
+          <button @click="nextSample" class="w-10 h-10 bg-gray-200 hover:bg-yellow-300 text-black font-black rounded-full border-2 border-black transition active:scale-90">→</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button v-for="(s, i) in samples" :key="i" @click="chooseSample(i)" :disabled="q2Done" class="p-3 rounded-xl border-2 transition active:scale-95 font-bold text-sm" :class="q2Choice === i ? (s.correct ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50') : 'border-gray-300 bg-white hover:border-yellow-400'">{{ s.title.replace('Образец ', '') }}</button>
         </div>
         <div v-if="q2Done" class="grid gap-3 text-center pt-2">
           <div class="text-sm font-bold text-green-700 px-2">✅ Верно! Липкая пыльца с шипами цепляется за волоски.</div>
@@ -80,12 +92,14 @@
           <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 4 ИЗ 4</div>
           <h2 class="text-lg font-black text-gray-900">Улика «Цветок»</h2>
         </div>
-        <p class="text-sm text-gray-600 text-center px-2">Соедини часть цветка с её функцией.</p>
+        <p class="text-sm text-gray-600 text-center px-2">Какая функция у части цветка под номером?</p>
         <div v-if="currentPart" class="grid gap-4">
-          <div class="bg-gray-900 text-yellow-300 font-black text-center py-4 rounded-xl text-lg">{{ currentPart.name }}</div>
+          <div class="bg-white border-2 border-yellow-400 rounded-xl p-3 grid place-items-center gap-2">
+            <img :src="imgUrl('flower.webp')" class="w-full h-auto object-contain rounded-lg" alt="Цветок" />
+            <div class="bg-gray-900 text-yellow-300 font-black text-center rounded-lg text-3xl w-16 h-16 grid place-items-center">{{ currentPart.number }}</div>
+          </div>
           <div class="grid gap-2">
-            <button v-for="(f, i) in shuffledFunctions" :key="i" @click="handleQ3(f)"
-              class="text-left p-3 rounded-xl border-2 border-gray-300 hover:border-yellow-400 bg-white transition text-sm active:scale-95">{{ f }}</button>
+            <button v-for="(f, i) in shuffledFunctions" :key="i" @click="handleQ3(f)" class="text-left p-4 rounded-xl border-2 border-gray-300 hover:border-yellow-400 bg-white transition text-base active:scale-95">{{ f }}</button>
           </div>
           <div v-if="q3Msg" class="text-center text-sm font-bold px-2" :class="q3Ok ? 'text-green-600' : 'text-red-600'">{{ q3Msg }}</div>
         </div>
@@ -101,7 +115,7 @@
         <div class="inline-block border-4 border-green-600 text-green-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">ДОКАЗАТЕЛЬСТВО ПРИНЯТО</div>
         <h3 class="text-lg font-black text-green-800 px-2">ОТЛИЧНО! Ты доказал, что опыление — важнейший процесс в природе.</h3>
         <p class="text-gray-700 text-sm px-4">Первая улика найдена:</p>
-        <div class="text-7xl font-black text-yellow-500 drop-shadow-md py-2">П</div>
+        <img :src="letterUrl('П.webp')" class="w-40 h-40 object-contain mx-auto drop-shadow-md py-2" alt="П" />
         <div class="bg-gray-100 rounded-xl p-3 border-2 border-gray-300">
           <div class="text-xs font-bold text-gray-600">СТАТИСТИКА РАССЛЕДОВАНИЯ</div>
           <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">Ошибок: {{ errorCount }}</div>
@@ -110,10 +124,9 @@
       </div>
     </div>
 
-    <!-- Лайтбокс для конспекта -->
     <div v-if="showLightbox" class="fixed inset-0 z-[100] bg-black/90 grid place-items-center p-4" @click.self="closeLightbox">
       <div class="relative w-full h-full grid place-items-center overflow-hidden">
-        <img :src="imgUrl('KONSPEKT.webp')" class="max-w-full max-h-full object-contain transition-transform duration-200 select-none" :style="{ transform: `scale(${zoom})` }" alt="Конспект" />
+        <img :src="imgUrl('KONSPEKT.webp')" class="max-w-full max-h-full object-contain transition-transform duration-200 select-none" :style="{ transform: 'scale(' + zoom + ')' }" alt="Конспект" />
         <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-3">
           <button @click="zoomOut" class="w-12 h-12 bg-white text-black font-black text-2xl rounded-full border-2 border-black shadow-lg active:scale-90">−</button>
           <button @click="resetZoom" class="px-4 h-12 bg-white text-black font-bold text-sm rounded-full border-2 border-black shadow-lg active:scale-90">{{ Math.round(zoom * 100) }}%</button>
@@ -124,14 +137,14 @@
     </div>
   </div>
 </template>
-
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { useProgressStore } from '@/stores/progress'
 const store = useProgressStore()
 
 const baseUrl = import.meta.env.BASE_URL
-function imgUrl(name: string) { return `${baseUrl}images/test1/${name}` }
+function imgUrl(name: string) { return baseUrl + 'images/test1/' + name }
+function letterUrl(name: string) { return baseUrl + 'images/letters/' + name }
 
 const step = ref(0)
 const errorCount = ref(0)
@@ -171,25 +184,32 @@ function handleQ1(choice: string) {
 }
 
 const samples = [
-  { title: 'Образец А', desc: 'Мелкая, гладкая, сухая и лёгкая', correct: false },
-  { title: 'Образец Б', desc: 'Крупная, липкая, шероховатая, с шипами', correct: true },
-  { title: 'Образец В', desc: 'Прозрачная, влажная, почти невидимая', correct: false },
+  { img: 'sample-a.webp', title: 'Образец А', desc: 'Мелкая, гладкая, сухая и лёгкая', correct: false },
+  { img: 'sample-b.webp', title: 'Образец Б', desc: 'Крупная, липкая, шероховатая, с шипами', correct: true },
+  { img: 'sample-c.webp', title: 'Образец В', desc: 'Прозрачная, влажная, почти невидимая', correct: false },
 ]
+const sampleIndex = ref(0)
+function nextSample() { sampleIndex.value = (sampleIndex.value + 1) % samples.length }
+function prevSample() { sampleIndex.value = (sampleIndex.value - 1 + samples.length) % samples.length }
+let startX = 0
+function onTouchStart(e: TouchEvent) { const t = e.changedTouches[0]; if (t) startX = t.screenX }
+function onTouchEnd(e: TouchEvent) { const t = e.changedTouches[0]; if (!t) return; const diff = t.screenX - startX; if (diff > 50) nextSample(); else if (diff < -50) prevSample() }
 const q2Choice = ref<number | null>(null)
 const q2Done = ref(false)
-function handleQ2(i: number) {
-  const sample = samples[i]
-  if (!sample) return
+function chooseSample(i: number) {
+  const s = samples[i]
+  if (!s) return
+  sampleIndex.value = i
   q2Choice.value = i
-  if (!sample.correct) errorCount.value++
-  if (sample.correct) q2Done.value = true
+  if (!s.correct) errorCount.value++
+  else q2Done.value = true
 }
 
 const parts = [
-  { name: 'Пестик', func: 'Женская часть: принимает пыльцу и даёт семена' },
-  { name: 'Тычинки', func: 'Мужская часть: производят пыльцу' },
-  { name: 'Лепестки', func: 'Яркие, привлекают насекомых цветом и запахом' },
-  { name: 'Чашелистики', func: 'Зелёные листочки, защищают бутон' },
+  { number: 1, func: 'Яркие, привлекают насекомых цветом и запахом' },
+  { number: 2, func: 'Женская часть: принимает пыльцу и даёт семена' },
+  { number: 3, func: 'Зелёные листочки, защищают бутон' },
+  { number: 4, func: 'Мужская часть: производят пыльцу' },
 ]
 const shuffledFunctions = ref([...parts.map(p => p.func)].sort(() => Math.random() - 0.5))
 const q3Index = ref(0)
