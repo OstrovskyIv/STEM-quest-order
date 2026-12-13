@@ -11,6 +11,7 @@ const router = createRouter({
     { path: '/art', name: 'art', component: () => import('../views/ArtView.vue') },
     { path: '/math', name: 'math', component: () => import('../views/MathView.vue') },
     { path: '/court', name: 'court', component: () => import('../views/CourtView.vue') },
+    { path: '/qrcodes', name: 'qrcodes', component: () => import('../views/QRCodesView.vue') },
   ],
 })
 

@@ -27,6 +27,7 @@
       <router-link to="/court" :class="store.isCourtUnlocked ? 'border-green-500 bg-green-50 text-green-800' : 'border-gray-200 bg-gray-100 text-gray-400 pointer-events-none'" class="p-4 border-2 rounded-lg transition text-center font-semibold">⚖️ COURT</router-link>
     </div>
     
+    <router-link to="/qrcodes" class="text-xs text-gray-400 hover:text-yellow-600 underline mt-4">📱 Открыть страницу с QR-кодами</router-link>
     <button v-if="store.completedStations.length > 0" @click="store.resetProgress" class="text-xs text-gray-400 hover:text-red-500 underline mt-8">
       Сбросить прогресс (для тестирования)
     </button>
