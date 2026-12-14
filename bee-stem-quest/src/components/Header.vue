@@ -5,14 +5,11 @@
         🐝 ДЕЛО №26
       </div>
       <div class="flex gap-1.5">
-        <span v-for="(letter, station) in store.collectedLetters" :key="station" 
-              class="w-8 h-8 bg-black text-yellow-400 font-bold flex items-center justify-center rounded border-2 border-gray-800 shadow-sm">
-          {{ letter }}
-        </span>
-        <span v-for="i in (5 - Object.keys(store.collectedLetters).length)" :key="i" 
-              class="w-8 h-8 bg-gray-200 text-gray-400 font-bold flex items-center justify-center rounded border-2 border-dashed border-gray-400">
-          ?
-        </span>
+        <div v-for="slot in slots" :key="slot.key"
+             class="w-8 h-8 font-bold flex items-center justify-center rounded border-2 shadow-sm"
+             :class="store.collectedLetters[slot.key] ? 'bg-black text-yellow-400 border-gray-800' : 'bg-gray-200 text-gray-400 border-dashed border-gray-400'">
+          {{ store.collectedLetters[slot.key] || '?' }}
+        </div>
       </div>
     </div>
   </header>
@@ -21,4 +18,12 @@
 <script setup lang="ts">
 import { useProgressStore } from '@/stores/progress'
 const store = useProgressStore()
+
+const slots = [
+  { key: 'science' },
+  { key: 'technology' },
+  { key: 'engineering' },
+  { key: 'art' },
+  { key: 'math' },
+]
 </script>
