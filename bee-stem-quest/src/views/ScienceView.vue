@@ -115,7 +115,7 @@
         <div class="inline-block border-4 border-green-600 text-green-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">ДОКАЗАТЕЛЬСТВО ПРИНЯТО</div>
         <h3 class="text-lg font-black text-green-800 px-2">ОТЛИЧНО! Ты доказал, что опыление — важнейший процесс в природе.</h3>
         <p class="text-gray-700 text-sm px-4">Первая улика найдена:</p>
-        <img :src="letterUrl('П.webp')" class="w-40 h-40 object-contain mx-auto drop-shadow-md py-2 border-4 border-black rounded-xl" alt="П" />
+        <img :src="letterUrl('P.webp')" class="w-40 h-40 object-contain mx-auto drop-shadow-md py-2 border-4 border-black rounded-xl" alt="П" />
         <div class="bg-gray-100 rounded-xl p-3 border-2 border-gray-300">
           <div class="text-xs font-bold text-gray-600">СТАТИСТИКА РАССЛЕДОВАНИЯ</div>
           <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">Ошибок: {{ errorCount }}</div>

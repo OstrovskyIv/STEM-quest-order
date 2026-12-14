@@ -138,7 +138,7 @@
             <img :src="imgUrl(compassImages[compassStage]!)" class="w-full h-auto object-contain rounded-lg" alt="Компас" />
           </div>
           <div class="text-sm text-gray-700 text-center font-bold bg-yellow-50 border-2 border-yellow-400 rounded-lg p-2">
-            🔍 Внимательно рассмотри картинки — в них подсказка!
+            🔍 Внимательно рассмотри сообщения — в них подсказка!
           </div>
           <button @click="compassStage++" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ДАЛЕЕ →</button>
         </div>
@@ -147,7 +147,7 @@
             <img :src="imgUrl('compass.webp')" class="w-full h-auto object-contain rounded-lg" alt="Компас" />
           </div>
           <div class="text-sm text-gray-700 text-center font-bold bg-yellow-50 border-2 border-yellow-400 rounded-lg p-2">
-            🔍 Внимательно рассмотри картинки — в них подсказка!
+            🔍 Внимательно рассмотри сообщения — в них подсказка!
           </div>
           <p class="text-sm text-gray-700 text-center px-2 font-medium">Вопрос: в каком направлении пчела должна лететь на последнем этапе, чтобы вернуться к улью?</p>
           <div class="grid grid-cols-2 gap-2">
@@ -170,7 +170,7 @@
         <div class="inline-block border-4 border-green-600 text-green-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">СИГНАЛ РАСШИФРОВАН</div>
         <h3 class="text-lg font-black text-green-800 px-2">Ты доказал, что пчёлы обладают сложной системой коммуникации!</h3>
         <p class="text-gray-700 text-sm px-4">Вторая улика найдена:</p>
-        <img :src="letterUrl('Ч.webp')" class="w-40 h-40 object-contain mx-auto drop-shadow-md py-2 border-4 border-black rounded-xl" alt="Ч" />
+        <img :src="letterUrl('C.webp')" class="w-40 h-40 object-contain mx-auto drop-shadow-md py-2 border-4 border-black rounded-xl" alt="Ч" />
         <div class="bg-gray-100 rounded-xl p-3 border-2 border-gray-300">
           <div class="text-xs font-bold text-gray-600">СТАТИСТИКА РАССЛЕДОВАНИЯ</div>
           <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">Ошибок: {{ errorCount }}</div>
