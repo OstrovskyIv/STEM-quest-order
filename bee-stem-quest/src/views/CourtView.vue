@@ -9,8 +9,23 @@
         </div>
       </div>
 
+      <!-- Заглушка, если не все буквы собраны -->
+      <div v-if="!isUnlocked" class="grid gap-4 text-center py-8">
+        <div class="text-6xl">🔒</div>
+        <h2 class="text-xl font-black text-gray-900">ЗАЛ СУДА ЗАКРЫТ</h2>
+        <p class="text-sm text-gray-700 px-4">Суд может начаться только после сбора всех пяти улик. Пройди все станции, чтобы получить буквы <strong>П Ч Е Л А</strong>.</p>
+        <div class="flex justify-center gap-2 py-2">
+          <div v-for="letter in ['П','Ч','Е','Л','А']" :key="letter" 
+               class="w-12 h-12 font-black text-2xl rounded-xl border-2 border-black grid place-items-center shadow-lg"
+               :class="hasLetter(letter) ? 'bg-black text-yellow-400' : 'bg-gray-200 text-gray-400'">
+            {{ letter }}
+          </div>
+        </div>
+        <p class="text-xs text-gray-500">Собрано: {{ collectedCount }} из 5</p>
+      </div>
+
       <!-- Шаг 0: Интро -->
-      <div v-if="step === 0" class="grid gap-4 text-center py-4">
+      <div v-else-if="step === 0" class="grid gap-4 text-center py-4">
         <img :src="imgUrl('intro.webp')" class="w-48 h-48 object-cover rounded-xl mx-auto border-2 border-gray-300" alt="Суд" />
         <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4 text-left">
           <p class="text-gray-900 text-base font-black leading-relaxed">«Встать! Суд идёт!</p>
@@ -68,12 +83,9 @@
         <div v-if="order.length > 0" class="grid gap-1 text-center">
           <button @click="order = []" class="text-xs text-red-600 underline">Сбросить порядок</button>
         </div>
-        <div class="grid gap-2">
-          <label class="text-sm font-bold text-gray-700">Объясни свой выбор:</label>
-          <textarea v-model="argumentExplanation" rows="3" class="w-full p-3 border-2 border-gray-300 rounded-xl text-sm focus:border-yellow-500 focus:outline-none resize-none" placeholder="Почему ты поставил аргументы в таком порядке?"></textarea>
-        </div>
-        <button v-if="order.length === 3 && argumentExplanation.trim().length > 10" @click="step = 3" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ДАЛЕЕ →</button>
-        <div v-else class="text-xs text-gray-500 text-center">Расставь все 3 аргумента и напиши объяснение (от 10 символов)</div>
+        <div class="text-sm font-bold text-gray-700 text-center">Обоснуй на листочке:</div>
+        <button v-if="order.length === 3" @click="step = 3" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ДАЛЕЕ →</button>
+        <div v-else class="text-xs text-gray-500 text-center">Расставь все 3 аргумента</div>
       </div>
 
       <!-- Шаг 3: Проблемный вопрос -->
@@ -85,12 +97,8 @@
         <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4">
           <p class="text-sm text-gray-900 font-bold leading-relaxed">{{ randomQuestion }}</p>
         </div>
-        <div class="grid gap-2">
-          <label class="text-sm font-bold text-gray-700">Твой ответ:</label>
-          <textarea v-model="questionAnswer" rows="5" class="w-full p-3 border-2 border-gray-300 rounded-xl text-sm focus:border-yellow-500 focus:outline-none resize-none" placeholder="Аргументируй свою позицию..."></textarea>
-        </div>
-        <button v-if="questionAnswer.trim().length > 20" @click="step = 4" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ВЫНЕСТИ ВЕРДИКТ</button>
-        <div v-else class="text-xs text-gray-500 text-center">Напиши ответ (от 20 символов)</div>
+        <div class="text-sm font-bold text-gray-700 text-center">Обоснуй на листочке:</div>
+        <button @click="step = 4" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ВЫНЕСТИ ВЕРДИКТ</button>
       </div>
 
       <!-- Шаг 4: Финал -->
@@ -139,6 +147,20 @@ function imgUrl(name: string) { return baseUrl + 'images/court/' + name }
 const step = ref(0)
 const errorCount = ref(0)
 
+const isUnlocked = computed(() => {
+  const needed = ['science', 'technology', 'engineering', 'art', 'math']
+  return needed.every(k => store.collectedLetters[k])
+})
+const collectedCount = computed(() => {
+  const needed = ['science', 'technology', 'engineering', 'art', 'math']
+  return needed.filter(k => store.collectedLetters[k]).length
+})
+function hasLetter(letter: string) {
+  const map: Record<string, string> = { 'П': 'science', 'Ч': 'technology', 'Е': 'engineering', 'Л': 'art', 'А': 'math' }
+  const key = map[letter]
+  return key ? !!store.collectedLetters[key] : false
+}
+
 // Зоны
 const activeZone = ref<'prosecution' | 'defense' | 'judge' | null>(null)
 const viewedZones = ref<string[]>([])
@@ -186,7 +208,6 @@ const selectedArguments = computed(() => {
   return shuffled.slice(0, 3)
 })
 const order = ref<number[]>([])
-const argumentExplanation = ref('')
 function selectArgument(i: number) {
   if (!order.value.includes(i)) order.value.push(i)
 }
@@ -200,7 +221,6 @@ const allQuestions = [
   'Можно ли считать исчезновение пчёл угрозой не только для природы, но и для будущего человечества?'
 ]
 const randomQuestion = allQuestions[Math.floor(Math.random() * allQuestions.length)]
-const questionAnswer = ref('')
 
 // Финальное слово
 const finalWord = computed(() => {

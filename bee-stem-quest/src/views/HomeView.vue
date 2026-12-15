@@ -12,8 +12,19 @@
         <router-link to="/engineering" class="p-4 border-2 border-gray-200 rounded-lg bg-gray-50 hover:bg-yellow-50 hover:border-yellow-400 transition text-center font-semibold">🏗️ ENGINEERING</router-link>
         <router-link to="/art" class="p-4 border-2 border-gray-200 rounded-lg bg-gray-50 hover:bg-yellow-50 hover:border-yellow-400 transition text-center font-semibold">🎨 ART</router-link>
         <router-link to="/math" class="p-4 border-2 border-gray-200 rounded-lg bg-gray-50 hover:bg-yellow-50 hover:border-yellow-400 transition text-center font-semibold">📐 MATH</router-link>
-        <router-link to="/court" class="p-4 border-2 border-gray-200 rounded-lg bg-gray-50 hover:bg-yellow-50 hover:border-yellow-400 transition text-center font-semibold">⚖️ COURT</router-link>
+        <router-link v-if="isUnlocked" to="/court" class="p-4 border-2 border-gray-200 rounded-lg bg-gray-50 hover:bg-yellow-50 hover:border-yellow-400 transition text-center font-semibold">⚖️ COURT</router-link>
+          <div v-else class="p-4 border-2 border-gray-200 rounded-lg bg-gray-200 text-gray-400 text-center font-semibold cursor-not-allowed" title="Собери все 5 букв">🔒 COURT</div>
       </div>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useProgressStore } from '@/stores/progress'
+const store = useProgressStore()
+const isUnlocked = computed(() => {
+  const needed = ['science', 'technology', 'engineering', 'art', 'math']
+  return needed.every(k => store.collectedLetters[k])
+})
+</script>
