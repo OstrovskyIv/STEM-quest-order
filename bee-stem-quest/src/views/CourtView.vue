@@ -2,61 +2,216 @@
   <div class="flex-1 w-full p-4 grid place-items-center bg-[#ffdc8d]">
     <div class="w-full max-w-md relative z-10 bg-white rounded-2xl shadow-2xl border-4 border-black p-6 grid gap-5">
       <div class="grid gap-2 border-b-2 border-dashed border-gray-300 pb-4">
-        <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №26 · ФИНАЛ</div>
-        <h1 class="text-xl font-black text-gray-900 leading-tight">ЗАЛ СУДА</h1>
-      </div>
-
-      <div v-if="step === 0" class="grid gap-4 text-center py-4">
-        <div class="text-6xl">⚖️</div>
-        <p class="text-gray-700 text-sm leading-relaxed px-2">Суд объявляется открытым! Обвинение утверждает, что пчёлы незаметны. Ты — главный детектив и должен представить доказательства.</p>
-        <div class="grid pt-2">
-          <button @click="step = 1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">ОТКРЫТЬ ПАПКУ ДЕЛА</button>
+        <div class="text-xs font-black text-yellow-600 tracking-widest">ДЕЛО №26 · ФИНАЛЬНЫЙ СЛУЧ</div>
+        <h1 class="text-xl font-black text-gray-900 leading-tight">СУД НАД ПЧЕЛОЙ</h1>
+        <div class="flex gap-1 pt-1">
+          <div v-for="n in 3" :key="n" class="flex-1 h-1.5 rounded-full" :class="step > n ? 'bg-green-500' : 'bg-gray-200'"></div>
         </div>
       </div>
 
+      <!-- Шаг 0: Интро -->
+      <div v-if="step === 0" class="grid gap-4 text-center py-4">
+        <img :src="imgUrl('intro.webp')" class="w-48 h-48 object-cover rounded-xl mx-auto border-2 border-gray-300" alt="Суд" />
+        <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4 text-left">
+          <p class="text-gray-900 text-base font-black leading-relaxed">«Встать! Суд идёт!</p>
+          <p class="text-gray-700 text-sm leading-relaxed pt-2">Рассматривается дело № 26: "Пчела против человечества".</p>
+        </div>
+        <div class="grid pt-2">
+          <button @click="step = 1" class="bg-yellow-400 hover:bg-yellow-500 text-black font-black py-4 rounded-xl border-2 border-black transition transform active:scale-95">ОТКРЫТЬ ЗАСЕДАНИЕ</button>
+        </div>
+      </div>
+
+      <!-- Шаг 1: Три активные зоны -->
       <div v-else-if="step === 1" class="grid gap-4">
         <div class="grid gap-1 text-center">
-          <div class="text-xs font-bold text-gray-500">АРГУМЕНТЫ ЗАЩИТЫ</div>
-          <h2 class="text-lg font-black text-gray-900">Выбери верный аргумент</h2>
+          <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 1 ИЗ 3</div>
+          <h2 class="text-lg font-black text-gray-900">Открой все три зоны</h2>
         </div>
-        <p class="text-sm text-gray-600 text-center px-2">Что доказывает важность пчёл?</p>
+        <p class="text-sm text-gray-600 text-center px-2">Нажми на каждую зону, чтобы прочитать информацию. Все три должны быть открыты.</p>
         <div class="grid gap-3">
-          <button v-for="(opt, i) in q1Options" :key="i" @click="handleQ1(opt.correct)" class="text-left p-4 rounded-xl border-2 border-gray-300 hover:border-yellow-400 bg-white transition text-sm active:scale-95">{{ opt.text }}</button>
+          <button @click="openZone('prosecution')" class="p-4 rounded-xl border-2 transition active:scale-95 text-left font-bold flex items-center justify-between"
+            :class="viewedZones.includes('prosecution') ? 'border-green-500 bg-green-50' : 'border-red-500 bg-white hover:bg-red-50'">
+            <span>⚖️ Обвинение</span>
+            <span v-if="viewedZones.includes('prosecution')" class="text-green-600">✓</span>
+          </button>
+          <button @click="openZone('defense')" class="p-4 rounded-xl border-2 transition active:scale-95 text-left font-bold flex items-center justify-between"
+            :class="viewedZones.includes('defense') ? 'border-green-500 bg-green-50' : 'border-blue-500 bg-white hover:bg-blue-50'">
+            <span>🛡️ Защита</span>
+            <span v-if="viewedZones.includes('defense')" class="text-green-600">✓</span>
+          </button>
+          <button @click="openZone('judge')" class="p-4 rounded-xl border-2 transition active:scale-95 text-left font-bold flex items-center justify-between"
+            :class="viewedZones.includes('judge') ? 'border-green-500 bg-green-50' : 'border-yellow-500 bg-white hover:bg-yellow-50'">
+            <span>👨‍⚖️ Судья</span>
+            <span v-if="viewedZones.includes('judge')" class="text-green-600">✓</span>
+          </button>
         </div>
-        <div v-if="q1Msg" class="text-center text-sm font-bold px-2" :class="q1Ok ? 'text-green-600' : 'text-red-600'">{{ q1Msg }}</div>
+        <button v-if="allZonesViewed" @click="step = 2" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ДАЛЕЕ →</button>
+        <div v-else class="text-xs text-gray-500 text-center">Открыто зон: {{ viewedZones.length }} из 3</div>
       </div>
 
+      <!-- Шаг 2: Расстановка аргументов -->
       <div v-else-if="step === 2" class="grid gap-4">
         <div class="grid gap-1 text-center">
-          <div class="text-xs font-bold text-gray-500">ПЕРЕКРЁСТНЫЙ ДОПРОС</div>
-          <h2 class="text-lg font-black text-gray-900">Вопрос обвинения</h2>
+          <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 2 ИЗ 3</div>
+          <h2 class="text-lg font-black text-gray-900">Расставь аргументы по силе</h2>
         </div>
-        <p class="text-sm text-gray-600 text-center px-2">Что произойдёт, если количество пчёл резко сократится?</p>
-        <div class="grid gap-3">
-          <button v-for="(opt, i) in q2Options" :key="i" @click="handleQ2(opt.correct)" class="text-left p-4 rounded-xl border-2 border-gray-300 hover:border-yellow-400 bg-white transition text-sm active:scale-95">{{ opt.text }}</button>
+        <p class="text-sm text-gray-600 text-center px-2">Нажми на карточки в порядке от самого сильного аргумента (1) к слабому (3).</p>
+        <div class="grid gap-2">
+          <button v-for="(arg, i) in selectedArguments" :key="i" @click="selectArgument(i)" :disabled="order.includes(i)"
+            class="p-3 rounded-xl border-2 transition active:scale-95 text-left text-sm font-medium"
+            :class="order.includes(i) ? 'border-green-500 bg-green-50 opacity-60' : 'border-gray-300 bg-white hover:border-yellow-400'">
+            <span v-if="order.includes(i)" class="font-black text-green-700 mr-2">{{ order.indexOf(i) + 1 }}.</span>
+            <span v-else class="font-black text-gray-400 mr-2">?</span>
+            {{ arg }}
+          </button>
         </div>
-        <div v-if="q2Msg" class="text-center text-sm font-bold px-2" :class="q2Ok ? 'text-green-600' : 'text-red-600'">{{ q2Msg }}</div>
+        <div v-if="order.length > 0" class="grid gap-1 text-center">
+          <button @click="order = []" class="text-xs text-red-600 underline">Сбросить порядок</button>
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-bold text-gray-700">Объясни свой выбор:</label>
+          <textarea v-model="argumentExplanation" rows="3" class="w-full p-3 border-2 border-gray-300 rounded-xl text-sm focus:border-yellow-500 focus:outline-none resize-none" placeholder="Почему ты поставил аргументы в таком порядке?"></textarea>
+        </div>
+        <button v-if="order.length === 3 && argumentExplanation.trim().length > 10" @click="step = 3" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ДАЛЕЕ →</button>
+        <div v-else class="text-xs text-gray-500 text-center">Расставь все 3 аргумента и напиши объяснение (от 10 символов)</div>
       </div>
 
-      <div v-else-if="step === 3" class="grid gap-4 text-center py-4">
-        <div class="text-5xl">🔨</div>
-        <div class="inline-block border-4 border-red-600 text-red-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">ДЕЛО ЗАКРЫТО</div>
-        <h3 class="text-lg font-black text-green-800 px-2">ВЕРДИКТ ВЫНЕСЕН!</h3>
-        <p class="text-gray-700 text-sm px-4">Пчела остаётся на работе! Суд признал, что пчёлы играют важнейшую роль в поддержании экосистем и заслуживают защиты.</p>
-        <div class="text-4xl font-black text-yellow-500 drop-shadow-md py-2">СПАСИБО, ДЕТЕКТИВ!</div>
+      <!-- Шаг 3: Проблемный вопрос -->
+      <div v-else-if="step === 3" class="grid gap-4">
+        <div class="grid gap-1 text-center">
+          <div class="text-xs font-bold text-gray-500">ЗАДАНИЕ 3 ИЗ 3</div>
+          <h2 class="text-lg font-black text-gray-900">Проблемный вопрос</h2>
+        </div>
+        <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4">
+          <p class="text-sm text-gray-900 font-bold leading-relaxed">{{ randomQuestion }}</p>
+        </div>
+        <div class="grid gap-2">
+          <label class="text-sm font-bold text-gray-700">Твой ответ:</label>
+          <textarea v-model="questionAnswer" rows="5" class="w-full p-3 border-2 border-gray-300 rounded-xl text-sm focus:border-yellow-500 focus:outline-none resize-none" placeholder="Аргументируй свою позицию..."></textarea>
+        </div>
+        <button v-if="questionAnswer.trim().length > 20" @click="step = 4" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ВЫНЕСТИ ВЕРДИКТ</button>
+        <div v-else class="text-xs text-gray-500 text-center">Напиши ответ (от 20 символов)</div>
+      </div>
+
+      <!-- Шаг 4: Финал -->
+      <div v-else-if="step === 4" class="grid gap-4 text-center py-4">
+        <div class="text-5xl">⚖️</div>
+        <div class="inline-block border-4 border-green-600 text-green-700 font-black px-4 py-1 rounded-lg rotate-[-3deg] self-center">ВЕРДИКТ: ПЧЕЛА НЕВИНОВНА</div>
+        <h3 class="text-lg font-black text-green-800 px-2">Суд признал: пчёлы — незаменимые участники экосистемы и лучшие сотрудники года!</h3>
+        <p class="text-gray-700 text-sm px-4">Все улики собраны. Слово разгадано:</p>
+        <div class="flex justify-center gap-2 py-2">
+          <div v-for="(letter, i) in finalWord" :key="i" class="w-12 h-12 bg-black text-yellow-400 font-black text-2xl rounded-xl border-2 border-black grid place-items-center shadow-lg">{{ letter }}</div>
+        </div>
+        <div class="bg-gray-100 rounded-xl p-3 border-2 border-gray-300">
+          <div class="text-xs font-bold text-gray-600">СТАТИСТИКА РАССЛЕДОВАНИЯ</div>
+          <div class="text-2xl font-black mt-1" :class="errorCount === 0 ? 'text-green-600' : 'text-red-600'">Ошибок: {{ errorCount }}</div>
+          <div class="text-xs text-gray-500 mt-1">{{ errorCount === 0 ? 'Идеальное расследование! 🏆' : errorCount <= 3 ? 'Хороший результат! 👍' : 'Нужно больше практики 📚' }}</div>
+        </div>
+        <div class="bg-yellow-400 border-4 border-black rounded-xl p-4">
+          <p class="text-black font-black text-base leading-relaxed">🐝 ДЕЛО №26 ЗАКРЫТО! Ты доказал, что пчёла достойна звания сотрудника года!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Модалка зоны -->
+    <div v-if="activeZone" class="fixed inset-0 z-[100] bg-black/80 grid place-items-center p-4" @click.self="closeZone">
+      <div class="bg-white rounded-2xl border-4 border-black p-6 max-w-md w-full grid gap-4 shadow-2xl">
+        <div class="text-center">
+          <div class="text-3xl">{{ zoneIcon }}</div>
+          <h3 class="text-lg font-black text-gray-900 pt-2">{{ zoneTitle }}</h3>
+        </div>
+        <div class="bg-yellow-50 border-2 border-yellow-400 rounded-xl p-4">
+          <p class="text-sm text-gray-800 leading-relaxed">{{ zoneText }}</p>
+        </div>
+        <button @click="closeZone" class="bg-yellow-400 text-black font-bold py-3 rounded-xl border-2 border-black transition active:scale-95">ЗАКРЫТЬ</button>
       </div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed, watch } from 'vue'
+import { useProgressStore } from '@/stores/progress'
+const store = useProgressStore()
+
+const baseUrl = import.meta.env.BASE_URL
+function imgUrl(name: string) { return baseUrl + 'images/court/' + name }
+
 const step = ref(0)
+const errorCount = ref(0)
 
-const q1Options = [{ text: 'Пчёлы опыляют растения и поддерживают биоразнообразие', correct: true }, { text: 'Пчёлы просто делают мёд для людей', correct: false }, { text: 'Пчёлы не имеют значения для экосистем', correct: false }]
-const q1Ok = ref(false), q1Msg = ref('')
-function handleQ1(c: boolean) { q1Ok.value = c; q1Msg.value = c ? '✅ Мощный аргумент! Принято судом.' : '❌ Слабый аргумент. Попробуй ещё.'; if(c) setTimeout(() => { step.value = 2; q1Msg.value = '' }, 800) }
+// Зоны
+const activeZone = ref<'prosecution' | 'defense' | 'judge' | null>(null)
+const viewedZones = ref<string[]>([])
+const allZonesViewed = computed(() => viewedZones.value.length === 3)
 
-const q2Options = [{ text: 'Ничего страшного не случится', correct: false }, { text: 'Нарушится опыление, исчезнут растения и животные', correct: true }, { text: 'Станет больше комаров', correct: false }]
-const q2Ok = ref(false), q2Msg = ref('')
-function handleQ2(c: boolean) { q2Ok.value = c; q2Msg.value = c ? '✅ Абсолютно верно! Это глобальная угроза.' : '❌ Неверно. Последствия будут катастрофическими.'; if(c) setTimeout(() => step.value = 3, 800) }
+const zoneData = {
+  prosecution: {
+    title: '⚖️ Обвинение',
+    icon: '⚖️',
+    text: 'Человеческая деятельность может сокращать количество мест обитания опылителей, загрязнять окружающую среду и влиять на доступность кормовых растений.'
+  },
+  defense: {
+    title: '🛡️ Защита',
+    icon: '🛡️',
+    text: 'Докажите, какую роль пчёлы играют в природе и жизни человека. Используйте собранные улики и научные факты.'
+  },
+  judge: {
+    title: '👨‍⚖️ Судья',
+    icon: '👨‍⚖️',
+    text: 'Решение должно быть обоснованным. Одного утверждения «пчёлы полезны» недостаточно — суду нужны доказательства!'
+  }
+}
+
+const zoneTitle = computed(() => activeZone.value ? zoneData[activeZone.value].title : '')
+const zoneIcon = computed(() => activeZone.value ? zoneData[activeZone.value].icon : '')
+const zoneText = computed(() => activeZone.value ? zoneData[activeZone.value].text : '')
+
+function openZone(z: 'prosecution' | 'defense' | 'judge') {
+  activeZone.value = z
+  if (!viewedZones.value.includes(z)) viewedZones.value.push(z)
+}
+function closeZone() { activeZone.value = null }
+
+// Аргументы (6 всего, случайно 3)
+const allArguments = [
+  'Многие сельскохозяйственные культуры зависят от опыления животными, в том числе пчёлами.',
+  'Пчёлы переносят пыльцу, способствуя размножению цветковых растений.',
+  'Шестиугольная форма ячеек сот эффективно использует пространство и материал.',
+  'Наличие разнообразных опылителей может свидетельствовать о благополучии экосистемы.',
+  'Пчёлы дают человеку мёд, воск и другие продукты пчеловодства.',
+  'Сохранение опылителей помогает поддерживать биоразнообразие и устойчивость экосистем.'
+]
+const selectedArguments = computed(() => {
+  const shuffled = [...allArguments].sort(() => Math.random() - 0.5)
+  return shuffled.slice(0, 3)
+})
+const order = ref<number[]>([])
+const argumentExplanation = ref('')
+function selectArgument(i: number) {
+  if (!order.value.includes(i)) order.value.push(i)
+}
+
+// Проблемный вопрос (случайно 1 из 5)
+const allQuestions = [
+  'Может ли человечество существовать без пчёл и какие последствия это повлечёт для природы и человека?',
+  'Можно ли считать пчёл незаменимыми участниками экосистемы? Почему?',
+  'Кто несёт большую ответственность за сохранение пчёл: природа или человек?',
+  'Должен ли человек менять свою деятельность ради сохранения опылителей?',
+  'Можно ли считать исчезновение пчёл угрозой не только для природы, но и для будущего человечества?'
+]
+const randomQuestion = allQuestions[Math.floor(Math.random() * allQuestions.length)]
+const questionAnswer = ref('')
+
+// Финальное слово
+const finalWord = computed(() => {
+  const letters: string[] = []
+  if (store.collectedLetters['science']) letters.push('П')
+  if (store.collectedLetters['technology']) letters.push('Ч')
+  if (store.collectedLetters['engineering']) letters.push('Е')
+  if (store.collectedLetters['art']) letters.push('Л')
+  if (store.collectedLetters['math']) letters.push('А')
+  return letters.length > 0 ? letters : ['П', 'Ч', 'Е', 'Л', 'А']
+})
+
+watch(step, (v) => { if (v === 4) store.completeCase() })
 </script>

@@ -4,6 +4,7 @@ import { ref, computed } from 'vue'
 export const useProgressStore = defineStore('progress', () => {
   const completedStations = ref<string[]>([])
   const collectedLetters = ref<Record<string, string>>({})
+  const caseCompleted = ref(false)
 
   // Загрузка из LocalStorage при старте
   const saved = localStorage.getItem('bee-quest-progress')
@@ -12,6 +13,7 @@ export const useProgressStore = defineStore('progress', () => {
       const parsed = JSON.parse(saved)
       completedStations.value = parsed.completedStations || []
       collectedLetters.value = parsed.collectedLetters || {}
+      caseCompleted.value = parsed.caseCompleted || false
     } catch (e) {
       console.error('Ошибка чтения прогресса', e)
     }
@@ -28,13 +30,15 @@ export const useProgressStore = defineStore('progress', () => {
   const saveProgress = () => {
     localStorage.setItem('bee-quest-progress', JSON.stringify({
       completedStations: completedStations.value,
-      collectedLetters: collectedLetters.value
+      collectedLetters: collectedLetters.value,
+      caseCompleted: caseCompleted.value
     }))
   }
 
   const resetProgress = () => {
     completedStations.value = []
     collectedLetters.value = {}
+    caseCompleted.value = false
     localStorage.removeItem('bee-quest-progress')
   }
 
@@ -45,5 +49,7 @@ export const useProgressStore = defineStore('progress', () => {
 
   const isCourtUnlocked = computed(() => completedStations.value.length >= 5)
 
-  return { completedStations, collectedLetters, addEvidence, resetProgress, secretWord, isCourtUnlocked }
+  function completeCase() { caseCompleted.value = true }
+
+  return { completedStations, collectedLetters, addEvidence, resetProgress, secretWord, isCourtUnlocked, caseCompleted, completeCase }
 })
