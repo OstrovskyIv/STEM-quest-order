@@ -66,8 +66,8 @@ npm run dev
 
 An interactive educational web quest with QR-code navigation, developed as a custom order for a BSPU project competition. Players complete 5 themed STEM stations, collect letter clues, and unlock access to the final trial.
 
-🔗 **Live Demo:** [Open Web Quest](https://github.io)  
-📱 **QR Code Generator:** [Print & Share QR Codes](https://github.io)
+🔗 **Live Demo:** [Open Web Quest](https://ostrovskyiv.github.io/STEM-quest-order/#/)  
+📱 **QR Code Generator:** [Print & Share QR Codes](https://ostrovskyiv.github.io/STEM-quest-order/#/qrcodes)
 
 ---
 
