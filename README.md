@@ -5,7 +5,7 @@
 *Click on a section below to expand it / Нажмите на секцию ниже, чтобы развернуть её*
 
 <details open>
-<summary><strong>🇷🇺 [ RU ] РУССКАЯ ВЕРСИЯ — ОБЗОР ПРОЕКТА</strong></summary>
+<summary><strong>[ RU ] РУССКАЯ ВЕРСИЯ — ОБЗОР ПРОЕКТА</strong></summary>
 
 <br>
 
@@ -60,7 +60,7 @@ npm run dev
 </details>
 
 <details>
-<summary><strong>🇺🇸 [ US ] ENGLISH VERSION — PROJECT OVERVIEW</strong></summary>
+<summary><strong>[ US ] ENGLISH VERSION — PROJECT OVERVIEW</strong></summary>
 
 <br>
 
