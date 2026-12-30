@@ -1,4 +1,13 @@
-# 🐝 STEM Quest: «Дело №26 — Пчела против человечества»
+# 🐝 STEM Quest: Case #26 / «Дело №26»
+
+### 🌍 Language / Язык
+
+*Click on a section below to expand it / Нажмите на секцию ниже, чтобы развернуть её*
+
+<details open>
+<summary><strong>🇷🇺 [ RU ] РУССКАЯ ВЕРСИЯ — ОБЗОР ПРОЕКТА</strong></summary>
+
+<br>
 
 Интерактивный образовательный веб-квест с навигацией по QR-кодам, разработанный на заказ для конкурса проектов БГПУ. Участники проходят 5 тематических станций, собирают буквы-улики и открывают доступ к финальному испытанию.
 
@@ -7,7 +16,7 @@
 
 ---
 
-## 🛠 Технологический стек
+#### 🛠 Технологический стек
 
 * **Core:** Vue 3 (`<script setup>`), TypeScript, Vite
 * **State & Routing:** Pinia (с сохранением прогресса в `localStorage`), Vue Router (`WebHashHistory`)
@@ -16,7 +25,7 @@
 
 ---
 
-## ✨ Ключевая функциональность
+#### ✨ Ключевая функциональность
 
 * **5 тематических STEM-станций (`Science`, `Technology`, `Engineering`, `Art`, `Math`):** интерактивные тесты, сопоставление схем, ребусы, свайп-карточки и подсчёт статистики ошибок.
 * **Геймификация и система доступа:** за прохождение каждой станции игрок получает букву (`П`, `Ч`, `Е`, `Л`, `А`), которая сохраняется в `Pinia` + `localStorage`. Финальный раздел (`Court`) автоматически разблокируется только после сбора всех 5 улик.
@@ -25,7 +34,7 @@
 
 ---
 
-## 📂 Структура проекта
+#### 📂 Структура проекта
 
 ```text
 bee-stem-quest/
@@ -40,10 +49,67 @@ bee-stem-quest/
 
 ---
 
-## 🚀 Локальный запуск
+#### 🚀 Локальный запуск
 
 ```bash
 cd bee-stem-quest
 npm install
 npm run dev
 ```
+
+</details>
+
+<details>
+<summary><strong>🇺🇸 [ US ] ENGLISH VERSION — PROJECT OVERVIEW</strong></summary>
+
+<br>
+
+An interactive educational web quest with QR-code navigation, developed as a custom order for a BSPU project competition. Players complete 5 themed STEM stations, collect letter clues, and unlock access to the final trial.
+
+🔗 **Live Demo:** [Open Web Quest](https://github.io)  
+📱 **QR Code Generator:** [Print & Share QR Codes](https://github.io)
+
+---
+
+#### 🛠 Tech Stack
+
+* **Core:** Vue 3 (`<script setup>`), TypeScript, Vite
+* **State & Routing:** Pinia (with `localStorage` persistence), Vue Router (`WebHashHistory`)
+* **Styling & UI:** Tailwind CSS v4, custom CSS keyframe animations, optimized `.webp` assets
+* **QR Integration:** `qrcode` library (`<canvas>` rendering), Web Share API, print media styles (`@media print`)
+
+---
+
+#### ✨ Key Features
+
+* **5 Themed STEM Stations (`Science`, `Technology`, `Engineering`, `Art`, `Math`):** interactive quizzes, diagram matching, visual puzzles, swipeable sample cards, and mistake tracking.
+* **Gamification & Access Control:** completing each station rewards a secret letter (`П`, `Ч`, `Е`, `Л`, `А`) stored in `Pinia` + `localStorage`. The final stage (`Court`) unlocks automatically once all 5 clues are collected.
+* **Built-in QR Code Generator (`/qrcodes`):** dynamically generates QR links for every station with one-click batch printing, PNG download, and native mobile sharing via Web Share API.
+* **Interactive Lightbox:** zoomable reference notes and diagrams optimized for both mobile and desktop screens.
+
+---
+
+#### 📂 Project Structure
+
+```text
+bee-stem-quest/
+├── public/images/       # Optimized illustrations and reference notes (.webp)
+└── src/
+    ├── assets/          # Global styles and keyframe animations
+    ├── components/      # Progress header with collected letters & background animation
+    ├── router/          # Station and QR generator routing
+    ├── stores/          # Pinia store for game progress and error statistics
+    └── views/           # Views for all 5 stations, final trial, and QR generator
+```
+
+---
+
+#### 🚀 Local Setup
+
+```bash
+cd bee-stem-quest
+npm install
+npm run dev
+```
+
+</details>
